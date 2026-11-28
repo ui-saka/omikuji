@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="omikuji.css">
+  <title>おみくじ</title>
+</head>
+<body>
+
+  <button id="pull">おみくじを引く</button>
+  
+  <h2 id="result">ここに結果が出ます</h2>
+  <p id="message"></p>
+
+  
+  <script>
+    // ボタンと結果表示の要素を取得する（document. をつける）
+    const pullButton = document.getElementById('pull');
+    const resultArea = document.getElementById('result');
+    const messageArea = document.getElementById('message');
+
+
+    // おみくじの中身（6個あるので、番号は 0 〜 5）
+    const luckList = [
+      { name: '大吉', text:'最高の一日！'},
+      { name: '中吉', text:'いいことがありそう！'},
+      { name: '小吉', text:'ラッキーアイテムは「ドーナツ」！'},
+      { name: '吉', text:'ラッキーアイテムは「カイロ」！'},
+      { name: '末吉', text:'ラッキーアイテムは「ワッフル」！'},
+      { name: '凶', text:'ラッキーアイテムは「チョコレート」！甘いもので元気出そう！'},
+
+    ];
+
+    // 3. ボタンがクリック
+    pullButton.addEventListener('click', function() {
+      // 0 〜 5 のランダムな整数を作る
+       const i = Math.floor(Math.random() * luckList.length);
+       const selected = luckList[i]
+      
+      resultArea.textContent = selected.name;
+      messageArea.textContent = selected.text;
+
+if(selected.name === '大吉') {
+  resultArea.style.color = 'red';
+} else {resultArea.style.color = 'black';
+
+
+}
+
+    });
+  </script>
+</body>
+</html>

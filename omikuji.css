@@ -1,0 +1,26 @@
+body{
+
+background-color: lightsalmon;
+
+
+margin: 100;
+  height: 100vh;
+display: flex;            
+  justify-content: center;  
+  align-items: center;
+}
+
+
+.container {
+  text-align: center;       
+}
+
+
+button{
+padding: 12px 24px; 
+  font-size: 18px;
+  cursor: pointer;
+background-color: aqua;
+
+
+}
